@@ -1,0 +1,3 @@
+"""
+SympAI Components Package
+"""
