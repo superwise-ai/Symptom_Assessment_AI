@@ -65,5 +65,5 @@ API_CONFIG = {
     "version": SUPERWISE_API_VERSION,
     "app_id": SUPERWISE_APP_ID,
     "max_retries": MAX_RETRIES,
-    "retry_delay": RETRY_DELAY
+    "retry_delay": RETRY_DELAY,
 }

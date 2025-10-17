@@ -4,10 +4,11 @@ CSS Styles for SympAI Components
 This module provides CSS styling for various components.
 """
 
+
 def get_common_styles():
     """
     Get common CSS styles used across all components.
-    
+
     Returns:
         str: CSS styles as HTML string
     """
@@ -114,14 +115,14 @@ def get_common_styles():
 def get_component_specific_styles(component_name):
     """
     Get component-specific CSS styles.
-    
+
     Args:
         component_name: Name of the component
-        
+
     Returns:
         str: CSS styles as HTML string
     """
-    if component_name == 'landing_page':
+    if component_name == "landing_page":
         return """
         <style>
             /* Image Banner Styles */
@@ -741,8 +742,8 @@ def get_component_specific_styles(component_name):
             }
         </style>
         """
-    
-    elif component_name == 'header':
+
+    elif component_name == "header":
         return """
         <style>
             /* Header specific styles */
@@ -801,7 +802,7 @@ def get_component_specific_styles(component_name):
             }
         </style>
         """
-    
+
     else:
         return ""
 
@@ -809,7 +810,7 @@ def get_component_specific_styles(component_name):
 def get_emergency_styles():
     """
     Get emergency alert specific styles.
-    
+
     Returns:
         str: CSS styles as HTML string
     """
@@ -842,10 +843,11 @@ def get_emergency_styles():
     </style>
     """
 
+
 def get_assessment_background_styles():
     """
     Get assessment background styles based on assessment type.
-    
+
     Returns:
         str: CSS styles as HTML string
     """

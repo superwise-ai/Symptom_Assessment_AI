@@ -24,11 +24,12 @@ from components.landing_page import create_landing_page
 from utils.logger import get_logger
 from utils.superwise_client import call_superwise_api
 from utils.assessment_utils import (
-    calculate_assessment_stats, 
-    update_assessment_stats, 
-    get_assessment_stats, 
-    get_assessment_count
+    calculate_assessment_stats,
+    update_assessment_stats,
+    get_assessment_stats,
+    get_assessment_count,
 )
+
 
 # Page navigation helper functions
 def set_page(page_name: str):
@@ -48,8 +49,6 @@ def get_current_page() -> str:
 def navigate_to_page(page_name: str):
     """Navigate to a specific page"""
     set_page(page_name)
-
-
 
 
 # Page configuration
@@ -186,7 +185,7 @@ def main():
     if "assessment_history" not in st.session_state:
         st.session_state.assessment_history = []
         logger.info("🔧 Initialized assessment history")
-    
+
     # Initialize assessment statistics
     if "assessment_stats" not in st.session_state:
         st.session_state.assessment_stats = {
@@ -194,7 +193,7 @@ def main():
             "urgent_count": 0,
             "routine_count": 0,
             "general_count": 0,
-            "last_assessment_time": None
+            "last_assessment_time": None,
         }
         logger.info("🔧 Initialized assessment statistics")
 
@@ -220,7 +219,9 @@ def show_assessment():
     Displays the main symptom assessment page.
     """
     st.markdown("## 🤖 AI-Powered Symptom Assessment")
-    st.markdown("Describe your symptoms and get intelligent recommendations from our Superwise AI agent.")
+    st.markdown(
+        "Describe your symptoms and get intelligent recommendations from our Superwise AI agent."
+    )
 
     # Create symptom input interface
     create_chat_interface()
@@ -231,8 +232,6 @@ def show_history():
     Displays the assessment history page.
     """
     create_assessment_history()
-
-
 
 
 if __name__ == "__main__":

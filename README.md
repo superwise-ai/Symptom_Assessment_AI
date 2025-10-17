@@ -168,6 +168,12 @@ symptom_assessment_ai/
 │   │   ├── superwise_white_logo.png # White logo variant
 │   │   └── image_doctor_banner.avif # Doctor banner image
 │   └── main.py                  # Main application entry point
+├── tests/                       # Test files
+│   ├── __init__.py             # Test package initialization
+│   ├── conftest.py             # Pytest fixtures and configuration
+│   ├── test_assessment_enums.py # Assessment category enum tests
+│   ├── test_assessment_utils.py # Assessment utility function tests
+│   └── test_superwise_client.py # Superwise API client tests
 ├── docs/                        # Documentation files
 │   ├── DOCKER_README.md         # Docker setup guide
 │   ├── PROJECT_OVERVIEW.md      # Project architecture overview
@@ -176,7 +182,10 @@ symptom_assessment_ai/
 ├── requirements.txt             # Python dependencies
 ├── docker-compose.yml          # Docker configuration
 ├── Dockerfile                  # Docker image definition
+├── .flake8                     # Linting configuration
+├── pyproject.toml             # Black formatting and pytest configuration
 ├── env.example                 # Environment variables template
+├── LICENSE                     # MIT License
 └── README.md                   # This file
 ```
 
@@ -256,6 +265,10 @@ RETRY_DELAY=1
 - ✅ **No External Storage**: No data is sent to external databases
 - ⚠️ **API Integration**: Superwise API calls may transmit synthetic data (configure accordingly)
 
+### **Clinical Decision Support (CDS) Disclaimer**
+
+**This application is NOT a Clinical Decision Support (CDS) system.** It provides general health guidance and educational information only. CDS systems are designed for healthcare professionals to support clinical decision-making with evidence-based recommendations, treatment protocols, and diagnostic support. This application serves as a general health information tool for educational purposes and should not be used for clinical decision-making.
+
 ### **Security Best Practices**
 
 1. **Environment Variables**: Never commit real API keys or sensitive data
@@ -267,13 +280,97 @@ RETRY_DELAY=1
 **Note**: This application is for educational/demonstration purposes. For production healthcare applications, consult with legal and compliance experts regarding HIPAA requirements.
 
 
+## 🧪 Testing & Code Quality
+
+### **Linting & Code Formatting**
+
+This project uses automated code quality tools to maintain consistent code style and catch potential issues.
+
+**Run Linting:**
+```bash
+# Check code style and catch issues
+flake8 app/
+
+# Format code automatically
+black app/
+```
+
+**Configuration Files:**
+- `.flake8` - Linting configuration
+- `pyproject.toml` - Black formatting and pytest configuration
+
+### **Running Tests**
+
+#### **Option 1: With Docker (Recommended)**
+
+```bash
+# Run all tests in Docker container
+docker-compose exec app pytest tests/ -v
+
+# Run tests with coverage
+docker-compose exec app pytest tests/ --cov=app --cov-report=html
+
+# Run specific test file
+docker-compose exec app pytest tests/test_assessment_utils.py -v
+
+# Run tests with specific markers
+docker-compose exec app pytest tests/ -m "not slow" -v
+```
+
+#### **Option 2: Local Python Installation**
+
+```bash
+# Install test dependencies
+pip install -r requirements.txt
+
+# Run all tests
+pytest tests/ -v
+
+# Run tests with coverage
+pytest tests/ --cov=app --cov-report=html
+
+# Run specific test file
+pytest tests/test_assessment_utils.py -v
+
+# Run tests with specific markers
+pytest tests/ -m "not slow" -v
+```
+
+### **Test Structure**
+
+```
+tests/
+├── __init__.py                 # Test package initialization
+├── conftest.py                # Pytest fixtures and configuration
+├── test_assessment_enums.py   # Assessment category enum tests
+├── test_assessment_utils.py   # Assessment utility function tests
+└── test_superwise_client.py   # Superwise API client tests
+```
+
+### **Test Coverage**
+
+The test suite covers:
+- **Assessment Enums**: Category validation and mapping
+- **Assessment Utils**: Response parsing and validation
+- **API Client**: Superwise API integration and error handling
+- **Configuration**: Environment variable handling
+
+**View Coverage Report:**
+```bash
+# Generate HTML coverage report
+pytest tests/ --cov=app --cov-report=html
+# Open htmlcov/index.html in your browser
+```
+
 ## 🤝 Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Add tests for new functionality
-5. Submit a pull request
+4. **Run tests**: `pytest tests/ -v`
+5. **Check code quality**: `flake8 app/ && black app/`
+6. Add tests for new functionality
+7. Submit a pull request
 
 ## 📄 License
 
@@ -282,6 +379,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🆘 Support
 
 For support and questions:
-- Check the [documentation files](#documentation) above
+- Check the [documentation files](#-documentation) above
 - Review the [Docker Setup Guide](docs/DOCKER_README.md) for deployment issues
 - Consult the [Superwise Agent Setup Guide](docs/SUPERWISE_AGENT_SETUP_GUIDE.md) for AI integration help
