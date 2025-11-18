@@ -1058,3 +1058,36 @@ def get_assessment_background_styles():
         }
     </style>
     """
+
+
+def get_disclaimer_dialog_styles():
+    """
+    Get CSS styles for the disclaimer dialog modal.
+
+    Returns:
+        str: CSS styles as HTML string
+    """
+    return """
+    <style>
+        .disclaimer-container {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            border-left: 5px solid #ff9800;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(255, 152, 0, 0.3);
+        }
+        .disclaimer-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #d32f2f;
+        }
+        .disclaimer-text {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+    </style>
+    """

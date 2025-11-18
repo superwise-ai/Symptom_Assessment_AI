@@ -13,8 +13,66 @@ from utils.assessment_utils import update_assessment_stats
 from utils.assessment_utils import categorize_assessment
 from utils.assessment_utils import is_valid_medical_response
 from utils.assessment_utils import parse_ai_response
-from utils.css_styles import get_assessment_background_styles
+from utils.css_styles import get_assessment_background_styles, get_disclaimer_dialog_styles
 from utils.assessment_enums import AssessmentCategory
+
+
+def on_dismiss_callback():
+    """Callback when dialog is dismissed without accepting"""
+    if not st.session_state.get("disclaimer_accepted", False):
+        st.session_state.disclaimer_accepted = False
+
+
+@st.dialog(
+    "⚠️ Important Disclaimer",
+    width="large",
+    dismissible=True,
+    on_dismiss=on_dismiss_callback,
+)
+def show_disclaimer_dialog():
+    """
+    Display disclaimer dialog using Streamlit's st.dialog decorator.
+    The dialog appears as a modal overlay that blocks interaction.
+    """
+    # Load disclaimer dialog styles
+    st.markdown(get_disclaimer_dialog_styles(), unsafe_allow_html=True)
+
+    st.markdown("### Medical Disclaimer")
+
+    disclaimer_text = """
+    I understand this tool is strictly for use case demonstration purposes and this tool does not provide medical advice. 
+    It is intended for informational and promotional purposes only. This tool may leverage certain generative artificial 
+    intelligence tools to generate results, and is not a substitute for professional medical advice, diagnosis or treatment. 
+    Never ignore professional medical advice in seeking treatment because of something you have read on the SUPERWISE® Site 
+    or any SUPERWISE® demo materials. If you think you may have a medical emergency, immediately call your doctor or dial 911.
+    """
+
+    st.markdown(disclaimer_text)
+    st.markdown("---")
+
+    # Checkbox for user acknowledgment
+    i_understand = st.checkbox("I understand", key="disclaimer_checkbox")
+
+    # Buttons
+    col1, col2 = st.columns([1, 1])
+
+    with col1:
+        if st.button("Cancel", use_container_width=True, type="secondary"):
+            st.session_state.disclaimer_accepted = False
+            st.session_state.dialog_closed = True
+            st.rerun()
+
+    with col2:
+        proceed_disabled = not i_understand
+        if st.button(
+            "Proceed",
+            use_container_width=True,
+            type="primary",
+            disabled=proceed_disabled,
+        ):
+            st.session_state.disclaimer_accepted = True
+            st.session_state.dialog_closed = True
+            st.rerun()
 
 
 def create_chat_interface():
@@ -66,8 +124,29 @@ def create_chat_interface():
     char_count = len(symptoms_text) if symptoms_text else 0
     st.caption(f"Characters: {char_count}/2000")
 
+    # Initialize disclaimer state if not exists
+    if "disclaimer_accepted" not in st.session_state:
+        st.session_state.disclaimer_accepted = False
+    if "dialog_closed" not in st.session_state:
+        st.session_state.dialog_closed = False
+
     # Assessment button
     if st.button("🤖 Get AI Assessment", type="primary", use_container_width=True):
+        # Reset flags and show disclaimer dialog
+        st.session_state.dialog_closed = False
+        st.session_state.disclaimer_accepted = False
+        show_disclaimer_dialog()
+
+    # Check if dialog was closed and user accepted the disclaimer
+    # Only proceed if dialog is closed AND user accepted
+    if (
+        st.session_state.get("dialog_closed", False)
+        and st.session_state.get("disclaimer_accepted", False)
+    ):
+        # Reset flags for next time
+        st.session_state.dialog_closed = False
+        st.session_state.disclaimer_accepted = False
+
         # Validate input
         is_valid, error_msg = validate_symptoms_input(symptoms_text)
 
@@ -327,12 +406,14 @@ def create_chat_interface():
         """
         )
 
-    # Emergency notice
+    # Disclaimer notice
     st.markdown("---")
-    st.error(
+    st.warning(
         """
-    🚨 **Emergency Notice**: If you're experiencing chest pain, difficulty breathing, 
-    severe bleeding, or any life-threatening symptoms, call 911 immediately. 
-    SympAI is not a substitute for emergency medical care.
+    **Important Disclaimer**: This use case is intended solely for demonstration purposes and does not provide medical advice. 
+    It is designed for informational and promotional use only. The tool may leverage generative artificial intelligence to produce 
+    outputs and is not a substitute for professional medical advice, diagnosis, or treatment. Never disregard or delay seeking 
+    professional medical advice because of information provided through the SUPERWISE® site or any SUPERWISE® demo materials. 
+    If you believe you may be experiencing a medical emergency, immediately contact your doctor or call 911.
     """
     )

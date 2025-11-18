@@ -1,7 +1,5 @@
 <div align="left">
 
-
-
 <a href="https://superwise.ai/" target="_blank">
 <img src="app/assets/superwise_logo.svg" alt="SUPERWISE® Logo" width="350"/></a>
 
@@ -12,31 +10,198 @@
 [![Enterprise Ready](https://img.shields.io/badge/Enterprise-Ready-gold?style=for-the-badge&logo=enterprise)](https://superwise.ai)
 
 </div>
-<h2>Symptom Assessment AI</h2>
-A modern AI-powered symptom assessment application built with Streamlit, featuring intelligent patient analysis and care recommendations with Superwise AI integration.
 
-**Symptom Assessment AI** is an intelligent conversational assistant designed to help patients describe their symptoms and receive appropriate care level recommendations.  
+## Symptom Assessment AI
 
-The system analyzes **patient symptom descriptions** — including nature, onset, severity, duration, and optional patient context — and provides **AI-driven care level guidance** to help patients understand when to seek emergency, urgent, or routine care.
+Healthcare systems worldwide are overwhelmed by increasing patient demand, rising emergency room utilization, and limited clinical staffing. Patients often struggle to determine whether their symptoms require urgent attention, a general visit, or simple self-care—leading to inappropriate care choices, delayed treatment, and growing costs.
 
-The solution integrates **Superwise AI** to provide intelligent symptom assessment and care recommendations while maintaining responsible AI governance and safety standards.
+**Symptom Assessment AI**, powered by the **SUPERWISE®** Agent Platform, provides an intelligent, conversational triage assistant that helps patients describe symptoms in natural language and receive clear, safe, and structured care-level guidance. Its built-in governance, PHI detection, and policy enforcement ensure that every interaction remains medically responsible, ethically aligned, and compliant with privacy standards.
 
-As this is a **demo project**, the patient data used is **synthetic and non-real**, meaning it does **not contain any personally identifiable information (PII)**.  
-For production environments, encryption and data security measures are **strongly recommended** to meet healthcare data privacy requirements.
-
-### **Key Benefits**
-- Provides intelligent symptom assessment and care level recommendations.  
-- Improves patient triage with AI-driven insights and guidance.  
-- Demonstrates responsible AI usage with built-in safety guardrails.  
-- Offers conversational interface for natural symptom description.  
-
+**Symptom Assessment AI** improves patient access, reduces system pressure, and serves as a scalable blueprint for responsible AI in healthcare triage.
 
 ## 🏢 **Ready for Business?**
 
 **Transform your business operations with Superwise AI**: [Get Started with Superwise](https://docs.superwise.ai/docs/introduction-to-superwise) - Enterprise-grade AI governance, risk & compliance solutions for healthcare and other businesses.
 
-<h3>🚀 Quick Start</h3>
+## 1. Introduction
+Patients often face uncertainty when evaluating symptoms:
 
+-   "Do I need to go to the ER?"
+-   "Should I see a doctor?"
+-   "Is this something I can monitor at home?"
+
+Without proper guidance, they may:
+
+-   Overreact → increasing unnecessary ER visits
+-   Underreact → delaying care for serious conditions
+
+Traditional triage tools often fail due to:
+
+-   Long wait times
+-   Rigid decision trees
+-   Poor natural language understanding
+-   Manual and slow processes
+
+Symptom Assessment AI addresses these limitations using conversational
+intelligence powered by **SUPERWISE®** governance.
+
+## 2. Solution Overview
+
+Symptom Assessment AI delivers structured triage recommendations based
+on natural-language symptom descriptions.
+
+### Core Capabilities
+
+-   Natural language understanding
+-   Pattern recognition (severity, onset, duration, body system)
+-   Red-flag symptom detection
+-   Categorization into:
+    -   Emergency Care
+    -   General Medical Care
+    -   Routine Care / Self-Care
+-   Clear explanations and next steps
+-   Full governance and policy enforcement
+
+Optional patient context inputs include:
+
+-   Age
+-   Gender
+-   Medical history
+-   Additional details
+
+The system converts free text into structured medical summaries.
+
+## 3. SUPERWISE® Agent Workflow
+
+### Step 1 - Patient Input Collection
+
+Patients describe symptoms naturally.
+
+Example:
+"Sharp pain on the right side of my chest when I breathe deeply."
+
+### Step 2 - Safety & PHI Screening
+
+Automatic detection of:
+
+-   Names
+-   Addresses
+-   Phone numbers
+-   SSNs
+-   Emails
+-   Any prohibited sensitive data
+
+If PHI is detected → processing stops and a Guardrail Violation is
+triggered.
+
+### Step 3 - Symptom Interpretation
+
+Identification of:
+
+-   Severity
+-   Onset and timeline
+-   Aggravating factors
+-   Body system involvement
+-   Red flags
+-   Suggested next steps
+
+### Step 4 - Care-Level Recommendation
+
+Classification into:
+
+- #### A. Urgent / Emergency Care
+
+   For life-threatening or rapidly worsening symptoms.
+
+- #### B. General Medical Care
+
+   Requires evaluation by a clinician.
+
+- #### C. Routine Care / Self-Care
+
+   Minor symptoms manageable at home.
+
+Each recommendation includes rationales and safety disclaimers.
+
+## 4. Why This Matters
+Symptom Assessment AI addresses critical healthcare challenges:
+
+### Overuse of Emergency Departments
+
+-  Up to 40% of ER visits are avoidable.
+
+-  AI-enabled triage can direct patients toward the correct entry point.
+
+### Patient Anxiety & Confusion
+
+-  People often lack the medical knowledge to evaluate symptoms safely.
+
+-  AI guidance reduces uncertainty and panic.
+
+### Operational Efficiency
+
+-  Care navigation teams, nurse triage centers, and digital health platforms can automate first-line triage.
+
+### Telemedicine Optimization
+
+-  Pre-visit summaries reduce clinician time and improve care continuity.
+
+### Governance & Trust
+
+-  SUPERWISE® ensures triage remains safe, compliant, and auditable.
+
+## 5. SUPERWISE® Governance & Responsible AI
+
+SUPERWISE® ensures Symptom Assessment AI is:
+
+-   Safe - Guardrails prevent unsafe medical advice
+-   Compliant - Detects PHI/PII before processing
+-   Explainable - Transparent reasoning and outputs
+-   Governed - Strict policies and escalation rules
+-   Observable - Performance dashboards and audits
+-   Scalable - Extendable multi-agent workflows
+
+## 6. Business Impact
+
+### Healthcare Providers
+
+-   Reduce triage burden
+-   Improve operational flow
+-   Reduce unnecessary ER visits
+
+### Digital Health Startups
+
+-   Embed safe triage into products
+-   Build enterprise trust
+-   Differentiate in the market
+
+### Health Insurers
+
+-   Direct members to cost-effective care
+-   Reduce avoidable claims
+
+### Virtual Care Organizations
+
+-   Pre-structured patient info
+-   Faster digital consultations
+
+## 7. Future Roadmap
+
+-   EHR / FHIR integration
+-   Telehealth routing workflows
+-   Multilingual triage
+-   Advanced escalation guardrails
+-   Multi-agent orchestration
+
+## Conclusion
+
+Symptom Assessment AI showcases how responsible, governed AI--powered
+by the **SUPERWISE®** platform--can modernize patient triage while
+prioritizing safety, transparency, and trust. It enables healthcare
+organizations to provide faster, safer, and more accessible care through
+structured, conversational AI-driven assessment.
+
+### 🚀 Quick Start
 
 ### Prerequisites
 
@@ -51,37 +216,37 @@ For production environments, encryption and data security measures are **strongl
    ```
 
 2. **Set up environment variables**:
-   
+
    **Linux/Mac:**
    ```bash
    cp .env.example .env
    ```
-   
+
    **Windows (Command Prompt):**
    ```cmd
    copy .env.example .env
    ```
-   
+
    **Windows (PowerShell):**
    ```powershell
    Copy-Item .env.example .env
    ```
-   
+
    **All Systems:** Edit the `.env` file with your Superwise Agent credentials (see [Superwise Agent Setup Guide](docs/SUPERWISE_AGENT_SETUP_GUIDE.md))
 
 ### Option 1: Docker (Recommended)
 
-1. **Prerequisites**: 
+1. **Prerequisites**:
    - Install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 2. **Quick Launch**:
    ```bash
    # Build and run
    docker-compose up --build
-   
+
    # Run in background
    docker-compose up -d
-   
+
    # Stop
    docker-compose down
    ```
@@ -278,7 +443,6 @@ RETRY_DELAY=1
 5. **Network Security**: Use HTTPS in production environments
 
 **Note**: This application is for educational/demonstration purposes. For production healthcare applications, consult with legal and compliance experts regarding HIPAA requirements.
-
 
 ## 🧪 Testing & Code Quality
 
